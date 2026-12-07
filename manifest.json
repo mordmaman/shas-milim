@@ -1,0 +1,16 @@
+{
+  "name": "Shas Milim",
+  "short_name": "Shas Milim",
+  "description": "Learn the key Gemara words list by list: flashcards, tests, match-up, sprint and the Kushya Boss.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#24160f",
+  "theme_color": "#24160f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

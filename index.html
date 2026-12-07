@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shas Milim</title>
+<meta name="description" content="Learn the key Gemara words list by list: flashcards, tests, match-up, a 60-second sprint and the Kushya Boss.">
+<meta name="theme-color" content="#24160f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a late-night beis medrash, warm and a little mischievous: a game, not homework
+   IDEA: a shelf of Shas volumes; each word list is a volume you pull off the shelf
+   PICTURE: the bookshelf of leather spines, parchment question cards, and the Kushya monster to knock down
+   COLOUR and TYPE: walnut ground, oxblood leather, gold leaf, parchment; Frank Ruhl Libre for Hebrew, Baloo 2 for headings
+   LAYOUT: one phone-width column; shelf first, then settings and modes; each game fills the column */
+:root{color-scheme:dark;--bg:#24160f;--bg2:#321f15;--panel:#3b271b;--line:#5a3c28;--ink:#f6ead3;--muted:#c9b495;--gold:#e9b84f;--gold2:#ffd77a;--leather:#7c1d2b;--navy:#22375f;--paper:#f7eedb;--pink:#21170f;--good:#2fae86;--bad:#e2553f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(900px 520px at 50% -140px,#5a3a22 0,transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:clip}
+#app{max-width:580px;margin:0 auto;padding:14px 14px 48px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;margin:0;line-height:1.05}
+.he{font-family:"Frank Ruhl Libre","Times New Roman",David,serif;direction:rtl;unicode-bidi:isolate}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,.flip:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.muted{color:var(--muted)}.c{text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hdr{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.hdr .t{flex:1}
+.hdr h1{font-size:clamp(30px,9vw,46px);white-space:nowrap;color:var(--gold);text-shadow:0 3px 0 #0008}
+.hdr .sub{display:block;text-align:left;font-size:21px;color:var(--muted);margin-top:2px}
+.badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+
+.shelf{background:linear-gradient(#2c1b12,#1d120c);border:1px solid var(--line);border-radius:18px;padding:16px 12px 2px;box-shadow:inset 0 12px 30px #000a}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;padding:0 4px;height:138px}
+.plank{height:14px;margin:0 -12px 16px;background:linear-gradient(#8a5a35,#5b3920 60%,#3d2615);border-radius:3px;box-shadow:0 7px 10px #0009}
+.vol{position:relative;height:116px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#3a0b14,var(--leather) 18%,#a1323f 46%,var(--leather) 74%,#3a0b14);box-shadow:0 2px 0 #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--gold);transition:transform .2s,box-shadow .2s}
+.vol::before,.vol::after{content:"";position:absolute;left:4px;right:4px;height:6px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);opacity:.8}
+.vol::before{top:10px}.vol::after{bottom:15px}
+.vol b{font-family:"Baloo 2";font-size:25px;line-height:1}
+.vol small{font-size:12px;line-height:1.1;color:#f0cf86;text-align:center}
+.vol .st{font-size:11px;letter-spacing:1px;color:var(--gold2)}
+.vol .m{position:absolute;left:7px;right:7px;bottom:5px;height:4px;background:#0007;border-radius:2px;overflow:hidden}
+.vol .m i{display:block;height:100%;background:var(--gold2)}
+.vol.on{transform:translateY(-16px);box-shadow:0 0 0 2px var(--gold2),0 12px 18px #000b}
+.vol .rib{position:absolute;bottom:-20px;left:calc(50% - 6px);width:12px;height:22px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.vol.pop{animation:pull .25s ease-out}
+@keyframes pull{from{transform:translateY(0)}}
+.vol.mix{background:linear-gradient(90deg,#0d1730,var(--navy) 18%,#3a5a94 46%,var(--navy) 74%,#0d1730)}
+.vol.weak{background:linear-gradient(90deg,#151313,#2f2b2b 18%,#4c4646 46%,#2f2b2b 74%,#151313)}
+.vol.bk{background:linear-gradient(90deg,#3f240f,#8a5a2b 20%,#b88246 46%,#8a5a2b 74%,#3f240f)}
+.vol.bk b{font-family:"Frank Ruhl Libre",serif;font-size:28px}
+
+.selbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 2px}
+.selbar p{flex:1 1 150px;margin:0;color:var(--muted)}
+.selbar b{color:var(--ink)}
+.chip{padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:40px}
+.chip.on{background:var(--gold);color:#2a1a05;border-color:var(--gold)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px 4px;border-radius:11px;font-weight:600;font-size:14px;min-height:42px;line-height:1.2}
+.seg button.on{background:var(--gold);color:#2a1a05}
+.orow{display:flex;gap:8px;margin-top:8px}
+
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.mode{background:linear-gradient(165deg,#4a3122,var(--panel));border:1px solid var(--line);border-radius:18px;padding:14px;text-align:left;min-height:116px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 0 #0008;transition:transform .08s}
+.mode:active{transform:translateY(3px);box-shadow:0 1px 0 #0008}
+.mode>svg{width:32px;height:32px;color:var(--gold)}
+.mode b{font-family:"Baloo 2";font-size:20px;line-height:1.1}
+.mode small{color:var(--muted);font-size:13px;line-height:1.3}
+.mode.kb{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;background:linear-gradient(120deg,#4b1f5e,#2b1334);border-color:#7a3d93}
+.mode.kb>svg{width:84px;height:84px;flex:none}
+.mode.kb b,.mode.kb small{display:block}.mode.kb small{margin-top:3px}
+.mode:disabled{opacity:.4;cursor:not-allowed}
+.prog{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lbl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.bar{height:10px;background:#0008;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--gold));border-radius:99px}
+
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-height:46px}
+.top h2{flex:1;font-size:23px}
+.back{width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:20px}
+.pbar,.tbar{height:8px;background:#0007;border-radius:99px;overflow:hidden;margin:-2px 0 12px}
+.pbar i,.tbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.tbar i{background:linear-gradient(90deg,var(--bad),var(--gold));transition:width .1s linear}
+.paper{position:relative;background:var(--paper);color:var(--pink);border-radius:18px;padding:30px 18px 24px;text-align:center;box-shadow:0 6px 0 #0008,inset 0 0 44px #c9a86a66;margin-bottom:14px;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.paper .tag{position:absolute;top:9px;left:13px;font-size:12px;font-weight:700;color:#8b6a3f}
+.paper .tap{position:absolute;bottom:9px;font-size:12px;color:#8b6a3f}
+.qhe{font-size:clamp(40px,12vw,58px);line-height:1.3;font-weight:700}
+.qen{font-family:"Baloo 2";font-size:clamp(24px,7vw,32px);line-height:1.15}
+.qnote{font-size:14px;color:#6c5638;margin-top:6px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:11px 14px;min-height:56px;text-align:left;font-size:17px;font-weight:600;box-shadow:0 3px 0 #0008;transition:background .15s}
+.opt.he{justify-content:center;font-size:29px;font-weight:700;padding:8px 10px}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;background:#0006;color:var(--muted);font:600 13px system-ui;display:grid;place-items:center;direction:ltr}
+.opt.ok{background:#1d6e56;border-color:var(--good)}
+.opt.no{background:#7a2a20;border-color:var(--bad);animation:shake .35s}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.fb{min-height:60px;margin-top:12px}
+.ex{background:#0005;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ex .he{font-size:24px;font-weight:700}
+.ex.good{justify-content:center;font-family:"Baloo 2";font-size:22px;color:var(--good)}
+.btn{background:var(--gold);color:#2a1a05;font-weight:800;font-family:"Baloo 2";font-size:18px;border-radius:14px;padding:9px 18px;min-height:48px;box-shadow:0 4px 0 #8a5f17}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5f17}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 0 #0008}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btns .btn{flex:1 1 150px}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.flip{perspective:1100px;height:270px;margin-bottom:6px;cursor:pointer}
+.flip .in{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.f2{transform:rotateY(180deg)}
+
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.tile{background:var(--paper);color:var(--pink);border-radius:12px;min-height:60px;padding:8px 10px;font-weight:600;font-size:15px;line-height:1.2;box-shadow:0 3px 0 #0009;border:3px solid transparent;transition:transform .15s,opacity .3s}
+.tile.he{font-size:27px;font-weight:700}
+.tile.sel{border-color:var(--gold);transform:translateY(-2px);background:#fff6df}
+.tile.no{border-color:var(--bad);animation:shake .35s}
+.tile.done{opacity:0;transform:scale(.85);pointer-events:none}
+
+.hud{display:flex;justify-content:space-between;margin-bottom:8px}
+.combo.hot{background:var(--gold);color:#2a1a05}
+.arena{position:relative;background:radial-gradient(circle at 50% 45%,#55306a,#1f1120 72%);border:1px solid #6a3a80;border-radius:20px;padding:12px 14px 10px;margin-bottom:12px;text-align:center}
+.arena.shk{animation:shake .35s}
+.bname{display:flex;justify-content:space-between;align-items:center;font-family:"Baloo 2";font-size:19px}
+.hearts{font-size:22px;letter-spacing:3px;color:var(--bad)}
+.hearts .x,.stars3 .x{color:#5c4038}
+.hp{height:14px;background:#0009;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--gold));transition:width .35s}
+.boss{width:150px;height:150px;animation:bob 2.2s ease-in-out infinite}
+.boss.hit{animation:hit .45s}
+.boss.atk{animation:atk .5s}
+.boss.ko{animation:none;transform:rotate(-14deg) translateY(10px)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes hit{0%{filter:brightness(2.6)}30%{transform:translateX(-12px) rotate(-7deg)}60%{transform:translateX(9px) rotate(5deg)}}
+@keyframes atk{40%{transform:scale(1.3) translateY(14px)}}
+.fuse{height:8px;background:#0008;border-radius:99px;overflow:hidden;margin-top:4px}
+.fuse i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--bad));transform-origin:left}
+@keyframes burn{to{transform:scaleX(0)}}
+
+.res{text-align:center;padding:6px 0}
+.res .big{font-family:"Baloo 2";font-size:clamp(48px,15vw,66px);color:var(--gold);line-height:1}
+.res .heMsg{font-size:34px;font-weight:700;margin-top:4px}
+.res h3{font-size:26px;margin:8px 0 4px}
+.res p{margin:0}
+.stars3{font-size:40px;letter-spacing:6px;color:var(--gold)}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-top:14px}
+.wr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff14}
+.wr:last-child{border:0}
+.wr .en{flex:1;font-size:15px;line-height:1.3}
+.wr .en small{color:var(--muted)}
+.wr .he{font-size:24px;font-weight:700;max-width:46%;line-height:1.25}
+.star{width:40px;height:40px;border-radius:10px;font-size:21px;color:var(--muted);flex:none}
+.star.on{color:var(--gold2)}
+.pips{display:flex;gap:3px;flex:none}
+.pips i{width:6px;height:6px;border-radius:50%;background:#ffffff26}
+.pips i.f{background:var(--gold)}
+.bkh{display:flex;align-items:center;gap:10px;padding:2px 0 8px;border-bottom:1px solid var(--line)}
+.bkh h3{flex:1;font-size:21px}
+.bkh .st{color:var(--gold2);letter-spacing:2px}
+
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.cf{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),106vh) rotate(var(--r))}}
+.fl{position:absolute;font-family:"Baloo 2";font-weight:800;font-size:26px;color:var(--gold2);text-shadow:0 2px 0 #000b;white-space:nowrap;transform:translate(-50%,-50%);animation:up .9s ease-out forwards}
+.fl.bad{color:#ff9a86}
+@keyframes up{to{transform:translate(-50%,-170%);opacity:0}}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--gold);color:#2a1a05;font-weight:800;padding:10px 18px;border-radius:999px;z-index:60;box-shadow:0 6px 16px #000b;max-width:92vw;text-align:center}
+.sheet{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:40}
+.sheet .card{background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 16px 28px;width:100%;max-width:580px}
+.sheet h3{font-size:24px}
+</style>
+</head>
+<body>
+<div id="app"><p class="muted c" style="margin-top:40vh">Opening the shelf…</p></div>
+<div id="fx"></div>
+
+<script>
+// ===== THE WORDS: 15 lists of 10, as on the Shas Words sheets. [word, meaning, optional note] =====
+const LISTS=[
+[['אֲמוֹרָא','scholar from time of Gemara'],['בָּרַיְיתָא','Tannaitic text','statement of a Tanna, not in the Mishna'],['גַּבְרָא','man'],['הֲוָה אָמִינָא','I might have said'],['חַיָּיב','obligated'],['מַתְנִיתִין','Mishna'],['פָּטוּר','exempt'],['תַּנָּא','scholar from time of Mishna'],['תְּנַן','we learn in a Mishna'],['תַּנְיָא','we learn in a Baraita']],
+[['אַדְּרַבָּא','on the contrary','just the opposite'],['בָּתַר','after'],['דִּלְמָא','perhaps'],['הָכָא','here'],['הַשְׁתָּא','now'],['הָתָם','there'],['זִיל','go'],['נַפְקָא מִינָּהּ','the practical difference','what comes out of it'],['סֵיפָא','the last part'],['רֵישָׁא','the first part']],
+[['אִי הָכִי','if so'],['אִיתְּמַר','it has been said (by an Amora)'],['בָּרִי','certain'],['דִּידֵיהּ','his'],['הַאי','that'],['הֵיכִי','how'],['טַעֲמָא','the reason'],['מִילֵּי','words'],['סְבִירָא לֵיהּ','he holds'],['סוּגְיָא','connected passage of Gemara']],
+[['אֶפְשָׁר','possible'],['הָנֵי','these'],['כָּאן','here'],['כְּגוֹן','for example'],['לְכַתְּחִלָּה','the recommended course of action'],['לְקַמָּן','later on'],['מַשְׁמַע','it means; it implies'],['נַמִּי','also'],['סְבָרָא','reasoning, logic'],['עַל מְנָת','on condition']],
+[['אֶלָּא','rather; but'],['הִלְכָּךְ','therefore'],['כָּל שֶׁכֵּן','all the more so'],['לְאַפּוּקֵי','to exclude'],['לְכוּלֵּי עָלְמָא','according to everybody'],['מַאי','what'],['פְּשִׁיטָא','surely it is obvious'],['צְרִיכָא','it is necessary'],['שְׁכִיחַ','frequent, often'],['תְּנַאי','condition']],
+[['אִיכָּא דְּאָמְרֵי','some say'],['חָזִינַן','we see'],['כֵּיצַד','how'],['לָאו','no; not'],['לְעֵיל','above'],['מוֹדֶה','agrees'],['מִמֵּילָא','by itself; automatically'],['קוּשְׁיָא','difficulty'],['שַׁפִּיר','it is good'],['תָּא שְׁמַע','come and hear','introducing an attempted proof']],
+[['אֵימָא','say; I can say'],['אַף עַל פִּי','although'],['דֵּין','this'],['הִילְכְתָא','the halacha; final decision'],['כְּלָל','rule, category'],['לְגַבֵּי','concerning'],['לִישָּׁנָא','expression; language'],['מִיַּד','at once'],['קְרָא','Scriptural verse','a pasuk from Tanach'],['תֵּיקוּ','let it stand','the question remains unanswered']],
+[['אִין','yes'],['כֵּיוָן','since'],['לֵיכָּא','there is not; it is impossible'],['מֵחֲמַת','because of'],['מִנַּיִן','from where'],['מִשּׁוּם','because of'],['עִנְיָן','matter, subject'],['פֵּירוּשׁ','explanation'],['שָׁאנֵי','it is different'],['תְּיוּבְתָּא','argument, prove wrong']],
+[['אָטוּ','on account of; is it then?'],['אַלְמָא','so we see'],['בִּשְׁלָמָא','it is all right'],['דַּיֵּיק','derive'],['הֲדָדֵי','together'],['לָא שְׁנָא','there is no difference'],['מַאן','who is'],['קָמִיפַּלְגִי','they dispute'],['שְׁמַעִינַן','we hear; we understand'],['שְׁמַע מִינָּהּ','you can derive it; infer it','you can learn it from here']],
+[['אִית','there is'],['אֵיתִיבֵיהּ','he asked against him','from a Mishna or Baraita'],['דָּמֵי','similar'],['הֲדַר','afterwards; again'],['לֵית','there is not'],['מִידֵּי','is there?'],['עָדִיף','better, preferable'],['קָתָנֵי','he learns'],['תַּרְוַויְהוּ','both of them'],['תְּרֵי','two']],
+[['אִיתְּתָא','woman'],['בְּהֶדְיָא','clearly, explicitly'],['דּוּכְתָּא','place'],['הַיְינוּ','that is (identical with)'],['כְּלוֹמַר','that is to say'],['נִיחָא','(it is) satisfactory'],['סוֹף סוֹף','after all, ultimately'],['עַסְקִינַן','we are dealing (with)'],['תֶּיהֱוֵי','let it be; it should be'],['תְּלָת','three; three things']],
+[['גְּזֵירָה','decree'],['הַב','give'],['וַדַּאי','certainly'],['לֹוֶה','borrower'],['מַלְוֶה','lend; lender'],['מַשְׁכּוֹן','collateral'],['עֵדִים','witnesses'],['רְשׁוּת','possession; domain'],['שָׁוֶה','equal'],['שֶׁמָּא','perhaps']],
+[['אִילֵימָא','if you were to say'],['אֵימַת','when'],['בָּעֵי','ask'],['דַּי','enough'],['דֶּרֶךְ אַגַּב','by the way'],['וְתִיפּוֹק לֵיהּ','why not derive it from …'],['חַיְישִׁינַן','we suspect; we’re afraid'],['פְּרָט','detail'],['שׁוּב','again'],['תְּנֵינָא','we have already learned this in a Mishna']],
+[['אוֹקִימְתָּא','you have established it'],['אֵיפּוֹךְ','turn it around','change the names'],['אֲתָא','came'],['בְּבַת אַחַת','at the same time'],['דִּין','law; judgement'],['דִּיעֲבַד','when it already has been done'],['הוּא הַדִּין','the same applies'],['וְאִידָךְ','and the other'],['לְדִידִי','in my opinion'],['מִי יֵימַר','who says?']],
+[['אַהַיָּיא','on which?'],['אִינִי','is it so?'],['אַכַּתִּי','still, yet'],['גְּמִרִינַן','we learn'],['דַּיָּין','a judge'],['דַּל','take away'],['הָא מַנִּי','who is this (Tanna)?'],['טְפֵי','more'],['רְאָיָה','proof'],['שָׁקֵיל','takes']]
+];
+// Words too close in meaning to be wrong answers for each other ("list.word").
+// Overlapping meanings like the two "here"s are caught automatically.
+const GROUPS=[['6.9','9.3','11.6'],['4.7','9.2','6.2','9.9','9.10','9.4'],['3.7','4.9','8.8'],['14.5','7.4','7.5','12.1'],['3.8','7.7'],['7.8','14.4','2.5'],['4.6','10.4','2.2','13.9'],['8.2','8.4','8.6','9.1'],['1.5','5.8'],['7.3','3.5','4.2'],['10.6','10.1'],['15.10','15.6'],['9.5','10.9','10.10','14.4'],['5.7','11.2','12.3','3.3'],['10.3','12.9','14.7','9.6','11.4'],['10.7','15.8'],['1.4','13.1','7.1'],['6.4','8.3','10.5'],['11.9','7.10']];
+</script>
+
+<script>
+{
+// ---------- data helpers ----------
+const WORDS=[];LISTS.forEach((l,i)=>l.forEach((w,j)=>WORDS.push({id:(i+1)+'.'+(j+1),l:i+1,he:w[0],en:w[1],note:w[2]||''})));
+const BYID=Object.fromEntries(WORDS.map(w=>[w.id,w]));
+const GRP={};GROUPS.forEach((g,i)=>g.forEach(id=>(GRP[id]=GRP[id]||[]).push(i)));
+const NIK=/[֑-ׇֽֿׁׂׅׄ]/g;
+const bare=s=>s.replace(NIK,'');
+const segs=w=>w._s||(w._s=w.en.toLowerCase().replace(/\(.*?\)/g,' ').replace(/[?.…!]/g,' ').split(/[;,]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean));
+const inside=(a,b)=>(' '+a+' ').includes(' '+b+' ');
+function clash(a,b){
+  if(a.id===b.id||bare(a.he)===bare(b.he))return true;
+  const ga=GRP[a.id],gb=GRP[b.id];if(ga&&gb&&ga.some(x=>gb.includes(x)))return true;
+  for(const x of segs(a))for(const y of segs(b))if(inside(x,y)||inside(y,x))return true;
+  return false}
+
+// ---------- saved progress (this device only) ----------
+const KEY='shas-milim-v1';
+const DEF={sel:[1],mix:false,weak:false,dir:'he',nik:true,snd:true,xp:0,streak:0,last:'',box:{},miss:{},star:[],best:{sprint:0,boss:0},bossLv:1};
+const fresh=()=>JSON.parse(JSON.stringify(DEF));
+let S=(()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){const s=Object.assign(fresh(),j);s.best=Object.assign(fresh().best,j.best||{});s.sel=(s.sel||[]).filter(n=>n>=1&&n<=LISTS.length);s.star=(s.star||[]).filter(id=>BYID[id]);return s}}catch(e){}return fresh()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// ---------- small helpers ----------
+const app=document.getElementById('app'),fx=document.getElementById('fx');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const H=w=>esc(S.nik?w.he:bare(w.he));
+const box=id=>S.box[id]||0;
+const mastered=id=>box(id)>=4;
+const tricky=()=>WORDS.filter(w=>(S.miss[w.id]||0)>0&&box(w.id)<3);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pool(){const ids=new Set();WORDS.forEach(w=>{if(S.sel.includes(w.l))ids.add(w.id)});if(S.mix)S.star.forEach(i=>ids.add(i));if(S.weak)tricky().forEach(w=>ids.add(w.id));return[...ids].map(i=>BYID[i])}
+function listStars(n){const ws=WORDS.filter(w=>w.l===n),m=ws.filter(w=>mastered(w.id)).length/ws.length;return m>=1?3:m>=.7?2:m>=.3?1:0}
+const starStr=k=>'★'.repeat(k)+'☆'.repeat(3-k);
+
+// streak: days in a row, and Shabbat never breaks it
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function continues(last){const y=new Date();y.setDate(y.getDate()-1);const ok=[day(y)];if(y.getDay()===6){y.setDate(y.getDate()-1);ok.push(day(y))}return ok.includes(last)}
+const streakNow=()=>S.last===day()||continues(S.last)?S.streak:0;
+function tick(){const t=day();if(S.last===t)return;S.streak=continues(S.last)?S.streak+1:1;S.last=t}
+
+const RANKS=[[0,'Talmid','תַּלְמִיד'],[100,'Masmid','מַתְמִיד'],[300,'Baki','בָּקִי'],[650,'Charif','חָרִיף'],[1100,'Lamdan','לַמְדָן'],[1800,'Gaon','גָּאוֹן']];
+const rank=()=>RANKS.reduce((r,x,i)=>S.xp>=x[0]?i:r,0);
+function addXP(n){const b=rank();S.xp+=n;if(rank()>b){toast('New rank: '+RANKS[rank()][1]+'!');confetti(70)}}
+function mark(w,ok,cap=5){tick();const b=box(w.id);if(ok)S.box[w.id]=Math.max(b,Math.min(cap,b+1));else{S.box[w.id]=Math.max(0,b-2);S.miss[w.id]=(S.miss[w.id]||0)+1}save()}
+
+// ---------- sound + effects ----------
+let AC;
+function sfx(t){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const seq={ok:[[660,.07],[990,.12]],no:[[190,.2]],win:[[523,.1],[659,.1],[784,.1],[1047,.28]],hit:[[150,.09],[90,.1]],flip:[[520,.04]],tick:[[880,.05]]}[t];let at=AC.currentTime;
+  seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),sq=t==='no'||t==='hit';o.type=sq?'square':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(sq?.08:.16,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g).connect(AC.destination);o.start(at);o.stop(at+d+.03);at+=d*.9})}catch(e){}}
+function confetti(n=60){if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=['#e9b84f','#ffd77a','#2fae86','#f7eedb','#c2413f'][i%5];s.style.animationDelay=Math.random()*.5+'s';s.style.setProperty('--x',(Math.random()*2-1)*140+'px');s.style.setProperty('--r',Math.random()*900+'deg');fx.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+function floater(txt,el,bad){if(!el)return;const r=el.getBoundingClientRect(),s=document.createElement('b');s.className='fl'+(bad?' bad':'');s.textContent=txt;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/3)+'px';fx.appendChild(s);setTimeout(()=>s.remove(),950)}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+
+// ---------- navigation ----------
+let timers=[],onClick=null,keyH=null;
+const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
+const clearAll=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+function go(fn){clearAll();onClick=keyH=null;window.scrollTo(0,0);fn()}
+app.addEventListener('click',e=>{if(e.target.closest('[data-back]'))return go(home);if(onClick)onClick(e)});
+document.addEventListener('keydown',e=>{if(keyH)keyH(e)});
+const top=(t,right)=>`<div class="top"><button class="back" data-back aria-label="Back to the shelf">←</button><h2>${t}</h2>${right!=null?`<span class="pill" id="tr">${right}</span>`:''}</div>`;
+function sheet(html,h){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card">${html}</div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target===d)return d.remove();const b=e.target.closest('button');if(b){d.remove();h(b)}}}
+
+// ---------- icons and the Kushya ----------
+const IC={
+ learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>',
+ test:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M9 4V2h6v2M8.5 13l2.5 2.5L16 10"/></svg>',
+ match:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="9" height="8" rx="2"/><rect x="13" y="13" width="9" height="8" rx="2"/><path d="M11 7h4a2 2 0 0 1 2 2v4"/></svg>',
+ sprint:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.8z"/></svg>'};
+const BOSS=['Little Kushya','Kushya','Big Kushya','Mega Kushya','Tiyuvta Titan'];
+const bossName=lv=>lv<=5?BOSS[lv-1]:'Tiyuvta Titan +'+(lv-5);
+let gid=0;
+function bossSVG(lv,cls=''){const id='kg'+(++gid),f=cls==='ko'?'grayscale(.75) brightness(.8)':`hue-rotate(${((lv-1)*50)%360}deg)`;
+ return `<svg class="boss ${cls}" viewBox="0 -10 200 210" style="filter:${f}" aria-hidden="true"><defs><radialGradient id="${id}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#c77de0"/><stop offset=".55" stop-color="#7a3596"/><stop offset="1" stop-color="#3d1450"/></radialGradient></defs>
+ <ellipse cx="100" cy="190" rx="58" ry="8" fill="#000" opacity=".35"/>
+ <path d="M100 58V44C100 34 120 31 120 17C120 6 111-1 100-1S81 6 80 15" fill="none" stroke="#e9b84f" stroke-width="10" stroke-linecap="round"/>
+ <ellipse cx="74" cy="183" rx="15" ry="8" fill="#3d1450"/><ellipse cx="126" cy="183" rx="15" ry="8" fill="#3d1450"/>
+ <path d="M100 52c36 0 62 27 62 69 0 40-26 63-62 63s-62-23-62-63c0-42 26-69 62-69z" fill="url(#${id})"/>
+ <ellipse cx="78" cy="80" rx="22" ry="9" fill="#fff" opacity=".16"/>
+ <ellipse cx="78" cy="114" rx="16" ry="18" fill="#fff"/><ellipse cx="122" cy="114" rx="16" ry="18" fill="#fff"/>
+ <circle cx="82" cy="119" r="8" fill="#1d0a26"/><circle cx="118" cy="119" r="8" fill="#1d0a26"/><circle cx="85" cy="115" r="2.6" fill="#fff"/><circle cx="121" cy="115" r="2.6" fill="#fff"/>
+ <path d="M58 93l32 11M142 93l-32 11" stroke="#1d0a26" stroke-width="7" stroke-linecap="round"/>
+ <path d="M70 148q30 24 60 0q-30 9-60 0z" fill="#1d0a26"/><path d="M82 150l5 8 5-7M108 151l5 7 5-8" fill="#fff"/></svg>`}
+
+// ---------- questions ----------
+function makeQ(w,pl){const d=S.dir==='mix'?(Math.random()<.5?'he':'en'):S.dir;const opts=[w];
+ for(const c of shuf(pl).concat(shuf(WORDS))){if(opts.length===4)break;if(!opts.some(o=>clash(o,c)))opts.push(c)}
+ return{w,d,opts:shuf(opts)}}
+function qHTML(q){const w=q.w,he=q.d==='he';
+ const prompt=he?`<div class="qhe he">${H(w)}</div>`:`<div class="qen">${esc(w.en)}</div>${w.note?`<div class="qnote">${esc(w.note)}</div>`:''}`;
+ return `<div class="paper"><span class="tag">List ${w.l}</span>${prompt}</div><div class="opts ${he?'':'two'}">${q.opts.map((o,i)=>`<button class="opt ${he?'':'he'}" data-i="${i}"><span class="k">${i+1}</span>${he?esc(o.en):H(o)}</button>`).join('')}</div>`}
+function reveal(q,k){app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;b.classList.add(q.opts[i]===q.w?'ok':i===k?'no':'dim')})}
+const explain=w=>`<span><span class="he">${H(w)}</span> = <b>${esc(w.en)}</b>${w.note?` <small class="muted">(${esc(w.note)})</small>`:''}</span>`;
+const PRAISE=['Shkoyach!','Yes!','Spot on!','Correct!','Geshmak!','Nice one!','Gevaldig!'];
+function picker(list){let recent=[];return()=>{const avoid=list.length>4?recent:recent.slice(-1),p=list.length>1?list.filter(w=>!avoid.includes(w.id)):list;
+ let tot=0;const ws=p.map(w=>{const v=6-box(w.id);tot+=v;return v});let r=Math.random()*tot,c=p[p.length-1];
+ for(let i=0;i<p.length;i++){r-=ws[i];if(r<=0){c=p[i];break}}recent.push(c.id);if(recent.length>3)recent.shift();return c}}
+const wrow=w=>{const on=S.star.includes(w.id);return `<div class="wr"><button class="star ${on?'on':''}" data-star="${w.id}" aria-pressed="${on}" aria-label="${on?'Take out of':'Put in'} My mix">${on?'★':'☆'}</button><span class="en">${esc(w.en)}${w.note?` <small>(${esc(w.note)})</small>`:''}</span><span class="pips" title="How well you know it">${[0,1,2,3,4].map(i=>`<i class="${i<box(w.id)?'f':''}"></i>`).join('')}</span><span class="he">${H(w)}</span></div>`};
+function toggleStar(b){const id=b.dataset.star,on=!S.star.includes(id);S.star=on?S.star.concat(id):S.star.filter(x=>x!==id);if(!S.star.length)S.mix=false;save();b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',on)}
+function countdown(title,cb){const seq=['3','2','1','Go!'];let i=0;const step=()=>{app.innerHTML=top(title)+`<div class="paper" style="min-height:260px"><div class="qen" style="font-size:72px">${seq[i]}</div></div>`;sfx('tick');i++;later(i<seq.length?step:cb,i<seq.length?520:380)};step()}
+
+// ---------- results screen ----------
+function results(o){
+ app.innerHTML=top(o.head||'Results')+`<div class="res">${o.pic||''}${o.stars!=null?`<div class="stars3">${[0,1,2].map(i=>`<span class="${i<o.stars?'':'x'}">★</span>`).join('')}</div>`:''}<div class="big">${o.big}</div>${o.he?`<div class="he heMsg">${o.he}</div>`:''}<h3>${o.title}</h3><p class="muted">${o.sub||''}</p></div>
+ ${o.list&&o.list.length?`<div class="list"><div class="lbl"><span>${o.listTitle||'To practise'}</span><span>☆ adds to My mix</span></div>${o.list.map(wrow).join('')}</div>`:''}
+ <div class="btns">${o.actions.map((a,i)=>`<button class="btn ${a[2]?'ghost':''}" data-a="${i}">${a[0]}</button>`).join('')}</div>`;
+ onClick=e=>{const s=e.target.closest('[data-star]');if(s)return toggleStar(s);const t=e.target.closest('[data-a]');if(t)o.actions[+t.dataset.a][1]()};
+ keyH=e=>{if(e.key==='Enter'){e.preventDefault();o.actions[0][1]()}};save()}
+
+// ---------- HOME: the shelf ----------
+function selDesc(){const l=S.sel.slice().sort((a,b)=>a-b),p=[];for(let i=0;i<l.length;){let j=i;while(j+1<l.length&&l[j+1]===l[j]+1)j++;p.push(j>i+1?l[i]+'–'+l[j]:j===i+1?l[i]+', '+l[j]:''+l[i]);i=j+1}
+ let s=l.length?(l.length>1?'Lists ':'List ')+p.join(', '):'';if(S.mix)s+=(s?' + ':'')+'My mix';if(S.weak)s+=(s?' + ':'')+'Tricky words';return s}
+function vol(k,pop){
+ if(k==='book')return `<button class="vol bk" data-book aria-label="Word book: every word"><b>ס</b><small>Word<br>book</small></button>`;
+ if(k==='mix'||k==='weak'){const c=k==='mix'?S.star.length:tricky().length,on=S[k];return `<button class="vol ${k} ${on?'on':''} ${pop===k?'pop':''}" style="height:110px" data-v="${k}" aria-pressed="${on}"><b>${k==='mix'?'★':'!'}</b><small>${k==='mix'?'My mix':'Tricky'}</small><span class="st">${c}</span>${on?'<i class="rib"></i>':''}</button>`}
+ const m=WORDS.filter(w=>w.l===k&&mastered(w.id)).length,on=S.sel.includes(k);
+ return `<button class="vol ${on?'on':''} ${pop===k?'pop':''}" style="height:${108+(k*7)%11}px" data-v="${k}" aria-pressed="${on}" aria-label="List ${k}"><small>List</small><b>${k}</b><span class="st">${starStr(listStars(k))}</span><span class="m"><i style="width:${m*10}%"></i></span>${on?'<i class="rib"></i>':''}</button>`}
+const tile=(m,t,d,off)=>`<button class="mode" data-m="${m}" ${off?'disabled':''}>${IC[m]}<b>${t}</b><small>${d}</small></button>`;
+function home(pop){
+ const pl=pool(),n=pl.length,mast=WORDS.filter(w=>mastered(w.id)).length,r=rank(),nx=RANKS[r+1];
+ const rp=nx?(S.xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100:100;
+ app.innerHTML=`<header class="hdr"><div class="t"><h1>Shas Milim</h1><span class="he sub">מִלִּים בַּשַּׁ״ס</span></div>
+ <div class="badges"><span class="pill">${RANKS[r][1]} · ${S.xp} XP</span><span class="pill" title="Shabbat doesn't break your streak">${plural(streakNow(),'day')} in a row</span></div></header>
+ <div class="shelf">${[[1,2,3,4,5,6],[7,8,9,10,11,12],[13,14,15,'mix','weak','book']].map(row=>`<div class="row">${row.map(k=>vol(k,pop)).join('')}</div><div class="plank"></div>`).join('')}</div>
+ <div class="selbar"><p>${n?`<b>${plural(n,'word')}</b> · ${esc(selDesc())}`:'Pull a volume off the shelf: this week’s list, or a few at once'}</p><button class="chip" data-all>All</button><button class="chip" data-clear>Clear</button></div>
+ <div class="seg" role="group" aria-label="Which way round">${[['he','Gemara → English'],['en','English → Gemara'],['mix','Mixed']].map(([k,l])=>`<button class="${S.dir===k?'on':''}" data-dir="${k}" aria-pressed="${S.dir===k}">${l}</button>`).join('')}</div>
+ <div class="orow"><button class="chip ${S.nik?'on':''}" data-nik aria-pressed="${S.nik}">Nikud ${S.nik?'on':'off'}</button><button class="chip ${S.snd?'on':''}" data-snd aria-pressed="${S.snd}">Sound ${S.snd?'on':'off'}</button></div>
+ <div class="modes">${tile('learn','Flashcards','Flip, look, remember',!n)}${tile('test','Test me','10, 20 or every word',!n)}${tile('match','Match up','Pair them against the clock',n<3)}${tile('sprint','Sprint',`60 seconds · best ${S.best.sprint}`,!n)}
+ <button class="mode kb" data-m="boss" ${n?'':'disabled'}>${bossSVG(S.bossLv)}<span><b>Kushya Boss · level ${S.bossLv}</b><small>${bossName(S.bossLv)} is waiting. Every right answer is a terutz that knocks it down; three wrong and it’s a tiyuvta!</small></span></button></div>
+ <div class="prog"><div class="lbl"><span>Words mastered</span><span>${mast} / ${WORDS.length}</span></div><div class="bar"><i style="width:${mast/WORDS.length*100}%"></i></div>
+ <div class="lbl" style="margin-top:12px"><span>${nx?`Next rank: ${nx[1]} <span class="he">${nx[2]}</span>`:'Top rank: Gaon!'}</span><span>${nx?(nx[0]-S.xp)+' XP to go':''}</span></div><div class="bar"><i style="width:${rp}%"></i></div></div>`;
+ onClick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.v){const v=d.v;if(v==='mix'||v==='weak'){if(!(v==='mix'?S.star.length:tricky().length))return toast(v==='mix'?'Tap ☆ next to words in the Word book to fill My mix':'No tricky words yet. Words you get wrong land here.');S[v]=!S[v]}else{const k=+v;S.sel=S.sel.includes(k)?S.sel.filter(x=>x!==k):S.sel.concat(k)}sfx('flip');save();return home(isNaN(+v)?v:+v)}
+  if('book' in d)return go(book);
+  if('all' in d){S.sel=LISTS.map((_,i)=>i+1);save();return home()}
+  if('clear' in d){S.sel=[];S.mix=S.weak=false;save();return home()}
+  if(d.dir){S.dir=d.dir;save();return home()}
+  if('nik' in d){S.nik=!S.nik;save();return home()}
+  if('snd' in d){S.snd=!S.snd;save();sfx('ok');return home()}
+  const pl=pool();if(d.m==='learn')go(()=>learn(pl));if(d.m==='test')chooseTest(pl);if(d.m==='match')go(()=>match(pl));if(d.m==='sprint')go(()=>sprint(pl));if(d.m==='boss')go(()=>boss(pl))};
+}
+
+// ---------- WORD BOOK ----------
+function book(){
+ app.innerHTML=top('Word book',S.star.length+' in My mix')+`<p class="muted">Every word, list by list. Tap ☆ to put a word in <b>My mix</b>, your own volume on the shelf. The dots show how well you know it.</p>
+ <div class="btns" style="margin-top:0"><button class="btn" data-usemix>Practise My mix</button><button class="btn ghost" data-clrmix>Empty My mix</button></div>`+
+ LISTS.map((_,i)=>{const n=i+1,on=S.sel.includes(n);return `<section class="list"><div class="bkh"><h3>List ${n}</h3><span class="st">${starStr(listStars(n))}</span><button class="chip ${on?'on':''}" data-pick="${n}" aria-pressed="${on}">${on?'Picked':'Pick'}</button></div>${WORDS.filter(w=>w.l===n).map(wrow).join('')}</section>`}).join('');
+ onClick=e=>{const s=e.target.closest('[data-star]');if(s){toggleStar(s);$('#tr').textContent=S.star.length+' in My mix';return}
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.pick){const n=+d.pick,on=!S.sel.includes(n);S.sel=on?S.sel.concat(n):S.sel.filter(x=>x!==n);save();t.classList.toggle('on',on);t.textContent=on?'Picked':'Pick'}
+  if('usemix' in d){if(!S.star.length)return toast('Tap ☆ next to some words first');S.sel=[];S.weak=false;S.mix=true;save();go(home)}
+  if('clrmix' in d){S.star=[];S.mix=false;save();book()}}}
+
+// ---------- FLASHCARDS ----------
+function learn(pl){
+ const deck=shuf(pl),again={};let i=0,flipped=false;
+ function draw(){if(i>=deck.length)return done();const w=deck[i],side=S.dir==='mix'?(Math.random()<.5?'he':'en'):S.dir;flipped=false;
+  const heF=`<div class="qhe he">${H(w)}</div>`,enF=`<div class="qen">${esc(w.en)}</div>${w.note?`<div class="qnote">${esc(w.note)}</div>`:''}`;
+  app.innerHTML=top('Flashcards',`${i+1} / ${deck.length}`)+`<div class="pbar"><i style="width:${i/deck.length*100}%"></i></div>
+  <div class="flip" id="card" role="button" tabindex="0" aria-label="Flip the card"><div class="in"><div class="face paper"><span class="tag">List ${w.l}</span>${side==='he'?heF:enF}<span class="tap">tap to flip</span></div><div class="face paper f2"><span class="tag">List ${w.l}</span>${side==='he'?enF:heF}</div></div></div>
+  <div class="btns"><button class="btn ghost" data-no disabled>Still learning</button><button class="btn" data-yes disabled>Got it ✓</button></div>`}
+ function flip(){flipped=!flipped;$('#card').classList.toggle('on',flipped);sfx('flip');app.querySelectorAll('[data-no],[data-yes]').forEach(b=>b.disabled=false)}
+ function rate(ok){const w=deck[i];if(ok){mark(w,true,3);addXP(1);sfx('ok')}else{tick();S.box[w.id]=Math.max(0,box(w.id)-1);S.miss[w.id]=(S.miss[w.id]||0)+1;save();again[w.id]=(again[w.id]||0)+1;if(again[w.id]<=2)deck.splice(Math.min(deck.length,i+4),0,w)}i++;draw()}
+ function done(){const st=pl.filter(w=>again[w.id]);sfx('win');if(!st.length)confetti();
+  results({head:'Deck finished',big:`${pl.length-st.length}/${pl.length}`,stars:null,title:st.length?'Good going':'You knew every one!',sub:st.length?'Words you knew first time. Have another go at the ones below.':'Ready for a test?',list:st,listTitle:'Still learning',
+   actions:[['Test me now',()=>chooseTest(pl)],...(st.length?[['Flashcards: just these',()=>go(()=>learn(st)),1]]:[]),['Back to the shelf',()=>go(home),1]]})}
+ onClick=e=>{if(e.target.closest('#card'))return flip();const t=e.target.closest('button');if(t&&'yes' in t.dataset)rate(true);if(t&&'no' in t.dataset)rate(false)};
+ keyH=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}else if(flipped&&e.key==='1')rate(false);else if(flipped&&e.key==='2')rate(true)};
+ draw()}
+
+// ---------- TEST ----------
+function chooseTest(pl){const n=pl.length,opts=[10,20].filter(x=>x<n);
+ sheet(`<h3>How many questions?</h3><p class="muted">${plural(n,'word')} ready to go</p><div class="btns">${opts.map(x=>`<button class="btn ghost" data-n="${x}">${x}</button>`).join('')}<button class="btn" data-n="${n}">${n>10?'All '+n:n}</button></div>`,b=>{if(b.dataset.n)go(()=>test(pl,+b.dataset.n))})}
+function test(pl,n){
+ const items=shuf(pl).slice(0,n),wrong=[];let i=0,score=0,q,locked=false;
+ function draw(){if(i>=items.length)return finish();q=makeQ(items[i],pl);locked=false;
+  app.innerHTML=top('Test',`${i+1} / ${items.length}`)+`<div class="pbar"><i style="width:${i/items.length*100}%"></i></div>`+qHTML(q)+`<div class="fb" id="fb" aria-live="polite"></div>`}
+ function answer(k){if(locked||k>=q.opts.length)return;locked=true;const ok=q.opts[k]===q.w;reveal(q,k);mark(q.w,ok);
+  if(ok){score++;addXP(2);sfx('ok');$('#fb').innerHTML=`<div class="ex good">${pick(PRAISE)}</div>`;later(()=>{i++;draw()},700)}
+  else{wrong.push(q.w);sfx('no');$('#fb').innerHTML=`<div class="ex">${explain(q.w)}<button class="btn" data-nx>Next →</button></div>`}}
+ function finish(){const t=items.length,p=score/t,st=p===1?3:p>=.8?2:p>=.5?1:0;addXP(10+(p===1?15:0));if(st===3)confetti(90);sfx(p>=.5?'win':'no');
+  results({head:'Test results',big:`${score}/${t}`,stars:st,he:p===1?'שְׁמַע מִינָּהּ!':p>=.8?'יִישַׁר כֹּחַ!':'',title:p===1?'Perfect score!':p>=.8?'Excellent!':p>=.5?'Good effort':'Teiku. Let’s go over these',sub:`${Math.round(p*100)}% · ${esc(selDesc())}`,list:wrong,listTitle:'You missed',
+   actions:[...(wrong.length?[['Test me on these again',()=>go(()=>test(wrong,wrong.length))],['Flashcards for these',()=>go(()=>learn(wrong)),1]]:[['New test',()=>chooseTest(pl)]]),...(wrong.length?[['New test',()=>chooseTest(pl),1]]:[]),['Back to the shelf',()=>go(home),1]]})}
+ onClick=e=>{const o=e.target.closest('.opt');if(o)return answer(+o.dataset.i);if(e.target.closest('[data-nx]')){i++;draw()}};
+ keyH=e=>{if(/^[1-4]$/.test(e.key))answer(+e.key-1);else if(e.key==='Enter'&&$('[data-nx]')){e.preventDefault();i++;draw()}};
+ draw()}
+
+// ---------- MATCH UP ----------
+function match(pl){
+ let rest=shuf(pl).slice(0,18);const boards=[];
+ while(rest.length){const b=[];for(const w of rest){if(b.length>=6)break;if(!b.some(x=>clash(x,w)))b.push(w)}if(b.length<2&&boards.length)break;boards.push(b);rest=rest.filter(w=>!b.includes(w))}
+ const total=boards.reduce((a,b)=>a+b.length,0);let bi=0,got=0,mist=0,selE=null,selH=null;const t0=performance.now();
+ function draw(){const cur=boards[bi];got=0;selE=selH=null;
+  app.innerHTML=top('Match up','0.0s')+`<p class="muted c" style="margin:-4px 0 12px">Board ${bi+1} of ${boards.length} · tap a meaning, then its word</p>
+  <div class="mgrid"><div class="mcol">${shuf(cur).map(w=>`<button class="tile" data-e="${w.id}">${esc(w.en)}</button>`).join('')}</div><div class="mcol">${shuf(cur).map(w=>`<button class="tile he" data-h="${w.id}">${H(w)}</button>`).join('')}</div></div>`}
+ timers.push(setInterval(()=>{const el=$('#tr');if(el)el.textContent=((performance.now()-t0)/1000).toFixed(1)+'s'},100));
+ onClick=e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('done'))return;
+  const side=t.dataset.e?'e':'h';app.querySelectorAll(`[data-${side}]`).forEach(x=>x!==t&&x.classList.remove('sel'));t.classList.toggle('sel');
+  if(side==='e')selE=t.classList.contains('sel')?t:null;else selH=t.classList.contains('sel')?t:null;sfx('flip');
+  if(!selE||!selH)return;const a=selE,b=selH;selE=selH=null;a.classList.remove('sel');b.classList.remove('sel');
+  if(a.dataset.e===b.dataset.h){mark(BYID[a.dataset.e],true);addXP(2);sfx('ok');a.classList.add('done');b.classList.add('done');if(++got===boards[bi].length){bi++;later(bi<boards.length?draw:finish,450)}}
+  else{mist++;mark(BYID[b.dataset.h],false);sfx('no');[a,b].forEach(x=>{x.classList.add('no');later(()=>x.classList.remove('no'),400)})}};
+ function finish(){clearAll();const s=(performance.now()-t0)/1000,k='m'+total,best=S.best[k],nb=!best||s<best;if(nb)S.best[k]=s;const st=mist===0?3:mist<=2?2:1;addXP(5);sfx('win');if(st===3||nb)confetti();
+  results({head:'Match up',big:s.toFixed(1)+'s',stars:st,title:nb&&best?'New best time!':mist?'All matched!':'Not one slip!',sub:`${total} pairs · ${plural(mist,'mistake')} · best ${(nb?s:best).toFixed(1)}s`,
+   actions:[['Play again',()=>go(()=>match(pl))],['Back to the shelf',()=>go(home),1]]})}
+ draw()}
+
+// ---------- SPRINT ----------
+function sprint(pl){
+ const next=picker(pl),missed=[];let score=0,streak=0,right=0,q,locked=true,end;
+ const mult=()=>Math.min(4,1+Math.floor(streak/4));
+ function draw(){q=makeQ(next(),pl);locked=false;
+  app.innerHTML=top('Sprint',Math.ceil((end-performance.now())/1000)+'s')+`<div class="hud"><span class="pill">Score <b>${score}</b></span><span class="pill combo ${mult()>1?'hot':''}">combo ×${mult()}</span></div><div class="tbar"><i id="tb" style="width:${(end-performance.now())/600}%"></i></div>`+qHTML(q)}
+ function answer(k){if(locked||k>=q.opts.length)return;locked=true;const ok=q.opts[k]===q.w;reveal(q,k);mark(q.w,ok);const el=app.querySelectorAll('.opt')[k];
+  if(ok){streak++;right++;const m=mult();score+=10*m;addXP(1);sfx('ok');floater('+'+10*m,el);later(draw,300)}
+  else{streak=0;end-=3000;if(!missed.includes(q.w))missed.push(q.w);sfx('no');floater('−3s',el,1);later(draw,950)}}
+ function finish(){clearAll();const nb=score>S.best.sprint;if(nb)S.best.sprint=score;addXP(5);sfx('win');if(nb&&score)confetti(90);
+  results({head:'Sprint',big:score,title:nb&&score?'New best score!':'Time’s up!',sub:`${plural(right,'right answer')} · best ${S.best.sprint}`,list:missed,listTitle:'Slipped up on',
+   actions:[['Go again',()=>go(()=>sprint(pl))],...(missed.length?[['Flashcards for these',()=>go(()=>learn(missed)),1]]:[]),['Back to the shelf',()=>go(home),1]]})}
+ onClick=e=>{const o=e.target.closest('.opt');if(o)answer(+o.dataset.i)};
+ keyH=e=>{if(/^[1-4]$/.test(e.key))answer(+e.key-1)};
+ countdown('Sprint',()=>{end=performance.now()+60000;draw();timers.push(setInterval(()=>{const left=Math.max(0,end-performance.now()),tr=$('#tr'),tb=$('#tb');if(tr)tr.textContent=Math.ceil(left/1000)+'s';if(tb)tb.style.width=left/600+'%';if(left<=0)finish()},100))})}
+
+// ---------- KUSHYA BOSS ----------
+function boss(pl){
+ const lv=S.bossLv,max=50+lv*20,fuse=Math.max(5,12-lv),next=picker(pl),missed=[];let hp=max,hearts=3,streak=0,q,locked=true;
+ const hh=()=>[0,1,2].map(i=>`<span class="${i<hearts?'':'x'}">♥</span>`).join('');
+ function draw(){q=makeQ(next(),pl);locked=false;
+  app.innerHTML=top('Kushya Boss','Level '+lv)+`<div class="arena" id="arena"><div class="bname"><span>${bossName(lv)}</span><span class="hearts" aria-label="${hearts} lives">${hh()}</span></div><div class="hp"><i id="hp" style="width:${hp/max*100}%"></i></div><div id="bs">${bossSVG(lv)}</div><div class="fuse" title="Answer before the fuse burns out"><i style="animation:burn ${fuse}s linear forwards"></i></div></div>`+qHTML(q);
+  later(()=>answer(-1),fuse*1000)}
+ function answer(k){if(locked||k>=q.opts.length)return;locked=true;clearAll();const ok=k>=0&&q.opts[k]===q.w;reveal(q,k);mark(q.w,ok);const b=$('#bs svg');
+  if(ok){streak++;const dmg=10+Math.min(streak-1,5)*2;hp=Math.max(0,hp-dmg);addXP(2);sfx('hit');b.classList.add('hit');$('#hp').style.width=hp/max*100+'%';floater('−'+dmg+(streak>2?' combo!':''),b);if(hp<=0)return later(win,650);later(draw,700)}
+  else{streak=0;hearts--;if(!missed.includes(q.w))missed.push(q.w);sfx('no');b.classList.add('atk');$('#arena').classList.add('shk');$('.hearts').innerHTML=hh();floater(k<0?'Too slow!':'Ouch!',b,1);if(hearts<=0)return later(lose,1300);later(draw,1300)}}
+ function win(){S.bossLv=lv+1;S.best.boss=Math.max(S.best.boss,lv);addXP(25+lv*5);confetti(110);sfx('win');
+  results({head:'Boss beaten',pic:bossSVG(lv,'ko'),he:'שְׁמַע מִינָּהּ!',big:'Level '+lv,stars:hearts,title:`You knocked out ${bossName(lv)}!`,sub:`Next up: ${bossName(lv+1)}, tougher and faster.`,list:missed,listTitle:'It caught you on',
+   actions:[['Fight level '+(lv+1),()=>go(()=>boss(pool().length?pool():pl))],['Back to the shelf',()=>go(home),1]]})}
+ function lose(){sfx('no');
+  results({head:'Tiyuvta!',pic:bossSVG(lv),he:'תְּיוּבְתָּא!',big:Math.round((1-hp/max)*100)+'%',title:`${bossName(lv)} got you this time`,sub:'That’s how far you knocked it down. Learn these, then try again.',list:missed,listTitle:'Words that beat you',
+   actions:[['Try again',()=>go(()=>boss(pl))],['Flashcards for these',()=>go(()=>learn(missed)),1],['Back to the shelf',()=>go(home),1]]})}
+ onClick=e=>{const o=e.target.closest('.opt');if(o)answer(+o.dataset.i)};
+ keyH=e=>{if(/^[1-4]$/.test(e.key))answer(+e.key-1)};
+ countdown('Kushya Boss',draw)}
+
+home();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
